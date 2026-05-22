@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>关于我 - 范晓莉</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{
+            background:#050a18;color:#eee;
+            background-image:url(1);background-size:cover;background-position:center;background-attachment:fixed;
+        }
+        canvas{position:fixed;top:0;left:0;z-index:1;pointer-events:none}
+        .nav{
+            position:fixed;top:0;width:100%;height:70px;
+            background:rgba(5,10,24,0.85);z-index:99;
+            display:flex;justify-content:center;align-items:center;
+            border-bottom:1px solid #38bdf840;
+        }
+        .nav a{
+            color:#eee;text-decoration:none;margin:0 18px;font-size:16px;
+            padding:8px 12px;border-radius:6px;transition:.3s
+        }
+        .nav a:hover{background:#38bdf8;color:#000}
+        .wrap{
+            position:relative;z-index:2;width:1100px;margin:100px auto;padding:40px;
+            background:rgba(15,23,42,0.75);border-radius:16px;border:1px solid #38bdf840;
+        }
+        h2{color:#38bdf8;font-size:34px;margin-bottom:30px;border-left:4px solid #38bdf8;padding-left:15px}
+        p{font-size:17px;line-height:1.8;margin:16px 0;color:#cbd5e1}
+    </style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="nav">
+    <a href="index.html">首页</a>
+    <a href="about.html">关于我</a>
+    <a href="skill.html">专业技能</a>
+    <a href="project.html">项目经历</a>
+    <a href="honor.html">荣誉证书</a>
+    <a href="contact.html">联系我</a>
+</div>
+<div class="wrap">
+    <h2>关于我 —— 范晓莉</h2>
+    <p>我是<strong>范晓莉</strong>，计算机科学与技术专业在读学生，深耕人工智能、后端开发、智能体工程化方向，专注 AI Agent、多模态模型、深度学习系统开发。</p>
+    <p>在校期间系统学习计算机底层原理、Python全栈开发、机器学习、神经网络算法、自然语言处理、多模态融合技术，具备完整的AI技术知识体系。</p>
+    <p>我长期专注 AI Agent 智能体项目开发，能够独立完成需求分析、代码架构设计、模块开发、接口调试、算法优化、系统部署全流程工作，具备极强的工程落地能力。</p>
+    <p>除技术能力外，我拥有丰富的团队管理、活动统筹、社会实践经验。曾任校园学生干部，具备优秀沟通能力、抗压能力、团队协作能力，能够快速适配企业团队开发节奏。</p>
+    <p>未来职业方向：AI Agent工程师、大模型应用开发、多模态智能系统研发、后端人工智能工程化落地岗位。</p>
+</div>
+<script>
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;canvas.height=innerHeight;
+let arr=[];class P{constructor(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.r=Math.random()*2+1;this.sx=Math.random()*0.4-0.2;this.sy=Math.random()*0.4-0.2}update(){this.x+=this.sx;this.y+=this.sy;if(this.x<0||this.x>canvas.width)this.sx*=-1;if(this.y<0||this.y>canvas.height)this.sy*=-1}draw(){ctx.fillStyle="rgba(56,189,248,0.6)";ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fill()}}
+for(let i=0;i<100;i++)arr.push(new P());
+function go(){ctx.clearRect(0,0,canvas.width,canvas.height);arr.forEach(p=>{p.update();p.draw()});requestAnimationFrame(go)}go();
+window.onresize=()=>{canvas.width=innerWidth;canvas.height=innerHeight}
+</script>
+</body>
+</html>

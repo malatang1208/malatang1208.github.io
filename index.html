@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>范晓莉 | AI Agent个人官网</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{
+            font-family:"Microsoft YaHei",sans-serif;
+            background:linear-gradient(135deg,#050a18,#0f172a,#050a18);
+            color:#e2e8f0;
+            overflow-x:hidden;
+        }
+        /* 特效画布 */
+        #particles,#codeRain{
+            position:fixed;top:0;left:0;width:100%;height:100%;
+            z-index:1;pointer-events:none;
+        }
+        /* 鼠标跟随光晕 */
+        .mouse-light{
+            position:fixed;width:300px;height:300px;
+            background:radial-gradient(circle,rgba(56,189,248,0.15),transparent 70%);
+            border-radius:50%;pointer-events:none;z-index:1;
+            transform:translate(-50%,-50%);
+        }
+        /* 导航栏 */
+        .nav{
+            position:fixed;top:0;width:100%;height:70px;
+            z-index:999;display:flex;justify-content:center;align-items:center;
+            transition:0.4s;background:rgba(5,10,24,0.2);
+        }
+        .nav.active{background:rgba(5,10,24,0.9);box-shadow:0 2px 20px #38bdf830}
+        .nav a{
+            color:#e2e8f0;text-decoration:none;margin:0 18px;font-size:16px;
+            padding:8px 14px;border-radius:8px;position:relative;overflow:hidden;
+            transition:0.3s;
+        }
+        .nav a::before{
+            content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+            background:linear-gradient(90deg,transparent,rgba(56,189,248,0.2),transparent);
+            transition:left 0.5s;
+        }
+        .nav a:hover::before{left:100%}
+        .nav a:hover{color:#38bdf8;text-shadow:0 0 8px #38bdf8}
+        /* 容器 */
+        .container{
+            position:relative;z-index:2;
+            width:1100px;margin:0 auto;padding-top:180px;
+        }
+        h1{
+            font-size:64px;color:#38bdf8;
+            text-shadow:0 0 25px #38bdf860;
+            opacity:0;transform:translateY(30px);
+            animation:fadeUp 1s forwards 0.2s;
+        }
+        .sub{
+            font-size:22px;color:#94a3b8;margin:20px 0;
+            opacity:0;transform:translateY(30px);
+            animation:fadeUp 1s forwards 0.4s;
+        }
+        .desc{
+            font-size:20px;margin:30px 0;max-width:650px;
+            border-right:2px solid #38bdf8;white-space:nowrap;overflow:hidden;
+            animation:typing 4s steps(60),blink 0.7s infinite,fadeUp 1s forwards 0.6s;
+            opacity:0;
+        }
+        @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+        @keyframes typing{from{width:0}to{width:100%}}
+        @keyframes blink{0%,100%{border-color:transparent}50%{border-color:#38bdf8}}
+        .btns{margin-top:50px;opacity:0;animation:fadeUp 1s forwards 0.8s}
+        .btns a{
+            display:inline-block;padding:14px 35px;margin:0 12px;
+            background:transparent;border:1px solid #38bdf8;color:#38bdf8;
+            text-decoration:none;border-radius:8px;font-weight:bold;
+            position:relative;overflow:hidden;transition:0.4s;
+        }
+        .btns a::after{
+            content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+            background:#38bdf8;transition:left 0.4s ease-in-out;z-index:-1;
+        }
+        .btns a:hover::after{left:0}
+        .btns a:hover{color:#000;box-shadow:0 0 20px #38bdf8}
+    </style>
+</head>
+<body>
+    <!-- 特效画布 -->
+    <canvas id="particles"></canvas>
+    <canvas id="codeRain"></canvas>
+    <div class="mouse-light"></div>
+
+    <!-- 导航 -->
+    <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="about.html">关于我</a>
+        <a href="skill.html">专业技能</a>
+        <a href="project.html">项目经历</a>
+        <a href="honor.html">荣誉证书</a>
+        <a href="contact.html">联系我</a>
+    </div>
+
+    <div class="container">
+        <h1>范晓莉</h1>
+        <p class="sub">AI Agent工程实习生 | Python后端 | 多模态智能系统研发</p>
+        <p class="desc">以代码为基石，以AI为方向，专注智能体开发与技术落地创新</p>
+        <div class="btns">
+            <a href="project.html">查看项目作品</a>
+            <a href="contact.html">立即联系我</a>
+        </div>
+    </div>
+
+<script>
+// 鼠标光晕
+const light = document.querySelector('.mouse-light');
+document.onmousemove = e => {
+    light.style.left = e.clientX + 'px';
+    light.style.top = e.clientY + 'px';
+}
+
+// 导航滚动变色
+window.onscroll = () => {
+    const nav = document.querySelector('.nav');
+    nav.classList.toggle('active', window.scrollY > 50);
+}
+
+// 1.粒子背景
+const pCanvas = document.getElementById('particles');
+const pCtx = pCanvas.getContext('2d');
+pCanvas.width = innerWidth;
+pCanvas.height = innerHeight;
+let particles = [];
+class Particle{
+    constructor(){
+        this.x = Math.random()*pCanvas.width;
+        this.y = Math.random()*pCanvas.height;
+        this.r = Math.random()*2+1;
+        this.sx = Math.random()*0.4-0.2;
+        this.sy = Math.random()*0.4-0.2;
+    }
+    update(){
+        this.x += this.sx;
+        this.y += this.sy;
+        if(this.x<0||this.x>pCanvas.width)this.sx*=-1;
+        if(this.y<0||this.y>pCanvas.height)this.sy*=-1;
+    }
+    draw(){
+        pCtx.fillStyle = 'rgba(56,189,248,0.6)';
+        pCtx.beginPath();
+        pCtx.arc(this.x,this.y,this.r,0,Math.PI*2);
+        pCtx.fill();
+    }
+}
+for(let i=0;i<120;i++) particles.push(new Particle());
+function animateParticle(){
+    pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);
+    particles.forEach(p=>{p.update();p.draw()});
+    requestAnimationFrame(animateParticle);
+}
+animateParticle();
+
+// 2.数字代码雨
+const cCanvas = document.getElementById('codeRain');
+const cCtx = cCanvas.getContext('2d');
+cCanvas.width = innerWidth;
+cCanvas.height = innerHeight;
+const chars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ{}[];:.<>/?@#$%^&*()";
+const charArr = chars.split('');
+const fontSize = 14;
+const col = cCanvas.width / fontSize;
+let drops = [];
+for(let i=0;i<col;i++) drops[i] = Math.random()*-100;
+function codeRain(){
+    cCtx.fillStyle = 'rgba(5,10,24,0.05)';
+    cCtx.fillRect(0,0,cCanvas.width,cCanvas.height);
+    cCtx.fillStyle = 'rgba(56,189,248,0.3)';
+    cCtx.font = fontSize+'px monospace';
+    for(let i=0;i<drops.length;i++){
+        let text = charArr[Math.floor(Math.random()*charArr.length)];
+        cCtx.fillText(text,i*fontSize,drops[i]*fontSize);
+        if(drops[i]*fontSize > cCanvas.height && Math.random()>0.97) drops[i]=0;
+        drops[i]++;
+    }
+}
+setInterval(codeRain,40);
+
+// 窗口适配
+window.onresize = ()=>{
+    pCanvas.width = innerWidth;pCanvas.height = innerHeight;
+    cCanvas.width = innerWidth;cCanvas.height = innerHeight;
+}
+</script>
+</body>
+</html>
